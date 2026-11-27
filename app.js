@@ -13,6 +13,64 @@ const defaultToolOrder = tabs.map((tab) => tab.dataset.tool);
 let draggedToolItem = null;
 let draggedToolStartIndex = -1;
 
+function setupSidebarResize() {
+  const handle = document.querySelector("#sidebarResize");
+  const shell = handle.parentElement;
+  const storageKey = "merged-asset-tools:sidebar-width";
+  const min = 200;
+  const defaultWidth = 252;
+  let preferred = defaultWidth;
+  let drag;
+  try {
+    const saved = Number(localStorage.getItem(storageKey));
+    if (saved >= min && saved <= 440) preferred = saved;
+  } catch {
+    // The handle still works if the browser disables local storage.
+  }
+
+  function resize(width, save = false) {
+    const max = Math.min(440, Math.floor(shell.clientWidth * 0.38));
+    const current = Math.max(min, Math.min(Math.max(min, max), Math.round(width)));
+    shell.style.setProperty("--tool-sidebar-width", `${current}px`);
+    handle.setAttribute("aria-valuemax", Math.max(min, max));
+    handle.setAttribute("aria-valuenow", current);
+    if (save) {
+      preferred = current;
+      try { localStorage.setItem(storageKey, String(current)); } catch { /* Optional preference. */ }
+    }
+  }
+
+  handle.addEventListener("pointerdown", (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    drag = { id: event.pointerId, x: event.clientX, width: Number(handle.getAttribute("aria-valuenow")) };
+    handle.setPointerCapture(event.pointerId);
+    shell.classList.add("is-resizing-sidebar");
+  });
+  handle.addEventListener("pointermove", (event) => {
+    if (drag?.id === event.pointerId) resize(drag.width + event.clientX - drag.x);
+  });
+  handle.addEventListener("pointerup", (event) => {
+    if (drag?.id === event.pointerId && event.clientX !== drag.x) resize(drag.width + event.clientX - drag.x, true);
+  });
+  handle.addEventListener("lostpointercapture", () => {
+    drag = null;
+    shell.classList.remove("is-resizing-sidebar");
+    resize(preferred);
+  });
+  handle.addEventListener("keydown", (event) => {
+    const width = Number(handle.getAttribute("aria-valuenow"));
+    const target = { ArrowLeft: width - 12, ArrowRight: width + 12, Home: min, End: Number(handle.getAttribute("aria-valuemax")) }[event.key];
+    if (target === undefined) return;
+    event.preventDefault();
+    resize(target, true);
+  });
+  handle.addEventListener("dblclick", () => resize(defaultWidth, true));
+  window.addEventListener("resize", () => resize(preferred));
+  resize(preferred);
+}
+
+setupSidebarResize();
+
 const toolLabels = {
   'audio-compress': '音频压缩',
   'image-compress': '压缩图片',

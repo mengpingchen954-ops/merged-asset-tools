@@ -66,9 +66,45 @@ svg {
   height: 100%;
   min-height: 0;
   display: grid;
-  grid-template-columns: 252px minmax(0, 1fr);
-  gap: 14px;
+  grid-template-columns: var(--tool-sidebar-width, 252px) 14px minmax(0, 1fr);
   padding: 14px;
+}
+
+.sidebar-resize {
+  display: grid;
+  place-items: center;
+  cursor: col-resize;
+  touch-action: none;
+  border-radius: 4px;
+}
+
+.sidebar-resize::before {
+  content: "";
+  width: 3px;
+  height: 42px;
+  border-radius: 4px;
+  background: var(--line-strong);
+}
+
+.sidebar-resize:hover::before,
+.sidebar-resize:focus-visible::before,
+.is-resizing-sidebar .sidebar-resize::before {
+  background: var(--blue-strong);
+}
+
+.sidebar-resize:focus-visible {
+  outline: 2px solid var(--blue-strong);
+  outline-offset: -2px;
+}
+
+.is-resizing-sidebar {
+  cursor: col-resize;
+  user-select: none;
+}
+
+.is-resizing-sidebar .tool-sidebar,
+.is-resizing-sidebar .tool-workspace {
+  pointer-events: none;
 }
 
 .tool-sidebar {
@@ -477,6 +513,8 @@ h1 {
 }
 
 @media (max-width: 920px) {
+  .sidebar-resize { display: none; }
+
   .merged-shell {
     grid-template-columns: 84px minmax(0, 1fr);
     padding: 10px;

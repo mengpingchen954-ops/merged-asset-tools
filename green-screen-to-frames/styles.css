@@ -129,7 +129,6 @@ svg {
   display: grid;
   grid-template-columns: minmax(420px, 1fr) 330px;
   gap: 16px;
-  align-items: start;
 }
 
 .preview-panel,
@@ -281,7 +280,6 @@ svg {
 }
 
 .inspector {
-  align-self: start;
   padding: 16px;
 }
 
@@ -611,6 +609,15 @@ input[type="number"]:focus-visible {
   left: -1px;
   opacity: 0;
   pointer-events: none;
+}
+
+@media (min-width: 861px) and (min-height: 520px) {
+  .app-shell { height: 100vh; display: flex; flex-direction: column; }
+  .app-header { flex-shrink: 0; }
+  .workspace { flex: 1; min-height: 0; }
+  .preview-panel { min-height: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+  .canvas-wrap { height: 100%; max-height: 760px; min-height: 0; }
+  .inspector { min-height: 0; overflow: auto; }
 }
 
 @media (max-width: 860px) {
