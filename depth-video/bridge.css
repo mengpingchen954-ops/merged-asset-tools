@@ -1,15 +1,18 @@
-:root{font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:#142334;background:#f4f7fa}
+:root{color-scheme:light;font:14px/1.6 Inter,"Microsoft YaHei",system-ui,sans-serif;color:#102436;background:#eef8ff;--line:#cfe5f4;--accent:#0788d8;--muted:#637789}
 *{box-sizing:border-box}
 body{margin:0}
 [hidden]{display:none!important}
-.connect{margin:clamp(20px,7vw,75px) auto;padding:clamp(24px,5vw,54px);width:min(660px,calc(100% - 32px));background:#fff;border:1px solid #dee7ee;border-radius:22px}
-h1,p{margin:0 0 14px}
-h1{font-size:clamp(26px,5vw,42px);line-height:1.2}
-.eyebrow{font-size:13px;color:#426480}
-#connection-status{margin-top:25px;font-weight:650}
-.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:15px 0 22px}
-a{color:#116093}
-button{font:inherit;font-weight:650;color:#fff;background:#174d74;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
-button:disabled{opacity:.6}
-.setup{font-size:13px;color:#4f6374;margin:0}
-iframe{display:block;border:0;width:100%;height:100dvh;background:#161817}
+.connect{margin:20px;padding:20px;max-width:660px;background:#fff;border:1px solid var(--line);border-radius:8px}
+h1,p{margin:0}
+h1{font-size:20px}
+h1+p,.setup{font-size:12px;color:var(--muted)}
+#connection-status{margin-top:18px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:#f5fbff;font-size:13px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+a{color:#07669f}
+button,.actions a{display:inline-flex;align-items:center;min-height:38px;padding:7px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;color:#102436;font:inherit;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer}
+button{background:var(--accent);border-color:var(--accent);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+.actions a:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+iframe{display:block;border:0;width:100%;height:100dvh;background:#eef8ff}
+@media(max-width:700px){.connect{margin:12px;padding:16px}}
