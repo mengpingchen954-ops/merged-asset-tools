@@ -17,7 +17,7 @@ const toolLabels = {
   'audio-compress': '音频压缩',
   'image-compress': '压缩图片',
   'video-compress': '视频压缩',
-  'depth-video': '视频转深度图',
+  'depth-video': '视频转深度',
   cocos: "Cocos HTML 压缩",
   gif: "序列帧压缩",
   "green-screen": "绿幕视频转序列帧",
