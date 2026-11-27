@@ -17,7 +17,7 @@ h1 { font-size: 20px; }
 h2 { font-size: 16px; }
 svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .symbols { position: absolute; width: 0; height: 0; }
-.app-shell { max-width: 1600px; margin: auto; padding: 20px; }
+.app-shell { padding: 20px 16px; }
 .app-header, .settings-panel, .results-panel { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
 .app-header, .results-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .app-header { padding-block: 16px; }

@@ -53,7 +53,7 @@ svg {
 }
 
 .app-shell {
-  width: min(1380px, calc(100vw - 40px));
+  width: calc(100% - 32px);
   min-height: 100vh;
   margin: 0 auto;
   padding: 24px 0 32px;
