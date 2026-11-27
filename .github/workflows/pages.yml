@@ -29,6 +29,9 @@ jobs:
         with:
           enablement: true
 
+      - name: Package Windows depth video companion
+        run: cd depth-video/local && zip -qr ../depth-video-windows.zip .
+
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:

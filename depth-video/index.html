@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>视频转深度图</title>
+  <link rel="stylesheet" href="./bridge.css">
+  <script src="./bridge.js" defer></script>
+</head>
+<body>
+  <section id="connect" class="connect">
+    <p class="eyebrow">本机显卡 · 全场景深度</p>
+    <h1>视频转深度图</h1>
+    <p>把人物、地面和背景的远近转换成灰度。输出 MP4，可保留原声。</p>
+    <p id="connection-status" role="status">正在连接本机工作台…</p>
+    <div class="actions">
+      <button type="button" id="retry">重新连接</button>
+      <a href="http://127.0.0.1:18757/" target="_blank" rel="noopener">单独打开本机工作台 ↗</a>
+    </div>
+    <p class="setup"><a href="./depth-video-windows.zip" download>下载 Windows 本机组件</a>，解压后运行 <strong>Start.cmd</strong>。如果浏览器询问能否连接本机，可选择允许；也可以单独打开工作台。</p>
+  </section>
+  <iframe id="depth-workbench" title="深度视频工作台" referrerpolicy="origin" allow="local-network-access http://127.0.0.1:18757; loopback-network http://127.0.0.1:18757" hidden></iframe>
+</body>
+</html>

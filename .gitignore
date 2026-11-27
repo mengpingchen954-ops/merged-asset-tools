@@ -5,3 +5,7 @@ Thumbs.db
 
 draco3dgltf-*.tgz
 work-draco/
+depth-video/depth-video-windows.zip
+depth-video/local/__pycache__/
+depth-video/local/models/
+depth-video/local/calibration.json

@@ -17,6 +17,7 @@ const mime = {
   ".jpeg": "image/jpeg",
   ".webp": "image/webp",
   ".svg": "image/svg+xml; charset=utf-8",
+  ".zip": "application/zip",
 };
 
 createServer(async (request, response) => {

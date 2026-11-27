@@ -1,8 +1,8 @@
 # 素材工具台
 
-包含构建包 UI/音频素材提取、Cocos 单文件 HTML 5MB 压缩、FBX / GLB 模型压缩、特效透明贴图生成、序列帧转换、绿幕抠像和素材矢量分离工具。所有素材均在浏览器本地处理。
+包含构建包 UI/音频素材提取、Cocos 单文件 HTML 5MB 压缩、FBX / GLB 模型压缩、特效透明贴图生成、序列帧转换、绿幕抠像、素材矢量分离和视频转深度图。素材在本机处理。
 
-一个完全在浏览器本地运行的素材处理工具集合，包含：
+多数工具在浏览器内运行，包含：
 
 - Cocos HTML 压缩：拖入包含 `window.__zip`、`window.__adapter_zip__` 或 TikTok `window.__res` 的单文件 HTML，也可直接拖入 Google、Facebook 等渠道 ZIP。浏览器端按项目 5MB 脚本的图片质量与 10-24kbps 音频档位压缩，保留 ZIP 中的 `index.html`、`res.js` 等渠道文件，并导出 5MB HTML 和三种方向提交包。
 - 构建包素材提取：拖入 Cocos 或 playable 单文件 HTML，本地提取内嵌 UI 图片和音频；支持单项下载、UI 图片 ZIP、音频 ZIP、全部素材 ZIP，并提供代码证据与玩法结构拆解。
@@ -30,7 +30,11 @@
 
 ## 在线使用
 
-仓库启用 GitHub Pages 后，打开 Pages 提供的网址即可使用，无需下载安装包。图片和素材默认只在浏览器本地处理，不会上传到服务器。
+仓库启用 GitHub Pages 后，打开 Pages 提供的网址即可使用。图片和素材默认只在本机处理，不会上传到服务器。
+
+## 视频转深度图
+
+`#depth-video` 使用 Windows 本机工作台和 NVIDIA 显卡运行 Video Depth Anything Small，生成全场景灰度深度 MP4。工具面板提供组件下载；解压后按包内说明准备 CUDA 版 PyTorch 和 FFmpeg，再运行 `Start.cmd`。浏览器要求访问本机时可允许；无法在页内连接时，用「单独打开本机工作台」。GitHub Pages 不接收视频文件。
 
 ## 本地预览
 
